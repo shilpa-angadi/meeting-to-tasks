@@ -1,8 +1,28 @@
 # meeting-to-tasks
 
+[![CI](https://github.com/shilpa-angadi/meeting-to-tasks/actions/workflows/ci.yml/badge.svg)](https://github.com/shilpa-angadi/meeting-to-tasks/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A **keyless** extractor that turns meeting notes into structured action items — **owner**, **task**, and
 **due date** — using regex rules and a stop-list, no model and no API keys. Measured by **F1 on a
 labelled corpus**, with the misses written down rather than tuned away.
+
+## Demo
+
+<img src="assets/demo.svg" alt="meeting-to-tasks demo" width="720">
+
+```console
+$ uv run mtt extract --note 0
+Standup
+Alice will send the revised budget by Friday.
+Bob to update the onboarding deck.
+We discussed the Q2 roadmap and will revisit next week.
+---
+  Alice: send the revised budget  (due Friday)
+  Bob: update the onboarding deck.
+```
+
+Action items (owner, task, due) pulled from a meeting note; discussion lines are ignored.
+
 
 ## How it works
 
